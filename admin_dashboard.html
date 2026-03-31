@@ -1,0 +1,204 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Admin Dashboard — JKR Events</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;1,400&family=Outfit:wght@300;400;500;600&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+<body>
+    <div class="admin-header">
+        <div class="brand">✦ JKR <em>Events</em> — Admin</div>
+        <div style="display:flex; gap:1rem; align-items:center;">
+            <a href="{{ url_for('home') }}" style="font-size:0.82rem; color:var(--text-muted);">View Site</a>
+            <a href="{{ url_for('admin_logout') }}" class="btn btn-outline" style="padding:0.4rem 1rem; font-size:0.8rem;">Logout</a>
+        </div>
+    </div>
+
+    <div class="admin-wrapper">
+        <div class="admin-body">
+            {% with messages = get_flashed_messages(with_categories=true) %}
+                {% for category, message in messages %}
+                <div class="flash flash-{{ category }}" style="margin-bottom:1rem; max-width:100%;">{{ message }} <button onclick="this.parentElement.remove()">×</button></div>
+                {% endfor %}
+            {% endwith %}
+
+            <!-- STATS -->
+            <div class="stats-row">
+                <div class="stat-card">
+                    <div class="s-icon">📋</div>
+                    <div>
+                        <div class="s-num">{{ total }}</div>
+                        <div class="s-label">Total Bookings</div>
+                    </div>
+                </div>
+                <div class="stat-card">
+                    <div class="s-icon">⏳</div>
+                    <div>
+                        <div class="s-num" style="color:#FFA500;">{{ pending }}</div>
+                        <div class="s-label">Pending</div>
+                    </div>
+                </div>
+        
+                <div class="stat-card">
+                    <div class="s-icon">✅</div>
+                    <div>
+                        <div class="s-num" style="color:#4CAF82;">{{ confirmed }}</div>
+                        <div class="s-label">Confirmed</div>
+                    </div>
+                </div>
+                <div class="stat-card">
+                    <div class="s-icon">✉</div>
+                    <div>
+                        <div class="s-num" style="color:#7C9EE8;">{{ contacts|length }}</div>
+                        <div class="s-label">Messages</div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- BOOKINGS TABLE -->
+            <div class="admin-section">
+                <div class="admin-section-header">
+                    <h3>📋 All Bookings</h3>
+                    <span style="font-size:0.78rem; color:var(--text-muted);">{{ total }} total records</span>
+                </div>
+                {% if bookings %}
+                <div style="overflow-x:auto;">
+                    <table class="admin-table">
+                        <thead>
+                            <tr>
+                                <th>#ID</th>
+                                <th>Customer</th>
+                                <th>Contact</th>
+                                <th>Event Type</th>
+                                <th>Event Date</th>
+                                <th>Guests</th>
+                                <th>Services</th>
+                                <th>Catering</th>
+                                <th>Status</th>
+                                <th>Actions</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            {% for b in bookings %}
+                            <tr>
+                                <td style="color:var(--gold); font-weight:500;">#{{ b.id }}</td>
+                                <td>
+                                    <div style="font-weight:500;">{{ b.customer_name }}</div>
+                                    <div style="font-size:0.75rem; color:var(--text-muted);">{{ b.created_at[:10] if b.created_at else 'N/A' }}</div>
+                                </td>
+                                <td>
+                                    <div style="font-size:0.85rem;">{{ b.phone }}</div>
+                                    <div style="font-size:0.75rem; color:var(--text-muted);">{{ b.email }}</div>
+                                </td>
+                                <td>{{ b.event_type }}</td>
+                                <td>{{ b.event_date }}</td>
+                                <td style="text-align:center;">{{ b.guests_count }}</td>
+                                <td>
+                                    {% if b.catering %}<span class="service-dot dot-catering"></span>Catering<br>{% endif %}
+                                    {% if b.photography %}<span class="service-dot dot-photo"></span>Photography<br>{% endif %}
+                                    {% if b.dj_music %}<span class="service-dot dot-dj"></span>DJ Music{% endif %}
+                                    {% if not b.catering and not b.photography and not b.dj_music %}<span style="color:var(--text-muted);">—</span>{% endif %}
+                                </td>
+                                <td>{{ b.catering_type or '—' }}</td>
+                                <td>
+                                    <span class="badge badge-{{ b.status.lower() }}">{{ b.status }}</span>
+                                </td>
+                                <td>
+                                    <form method="POST" action="{{ url_for('update_status', booking_id=b.id) }}" style="display:inline;">
+                                        <select name="status" class="status-select">
+                                            <option value="Pending" {{ 'selected' if b.status=='Pending' }}>Pending</option>
+                                            <option value="Confirmed" {{ 'selected' if b.status=='Confirmed' }}>Confirmed</option>
+                                            <option value="Cancelled" {{ 'selected' if b.status=='Cancelled' }}>Cancelled</option>
+                                        </select>
+                                    </form>
+                                    <form method="POST" action="{{ url_for('delete_booking', booking_id=b.id) }}" style="display:inline;" onsubmit="return confirm('Delete booking #{{ b.id }}?')">
+                                        <button type="submit" style="background:none; border:none; color:var(--error); font-size:1.1rem; cursor:pointer; padding:0 0.3rem;" title="Delete">✕</button>
+                                    </form>
+                                </td>
+                            </tr>
+                            {% endfor %}
+                        </tbody>
+                    </table>
+                </div>
+                {% else %}
+                <div style="padding:3rem; text-align:center; color:var(--text-muted);">
+                    <div style="font-size:2.5rem; margin-bottom:1rem;">📭</div>
+                    <p>No bookings yet. <a href="{{ url_for('book') }}">Book the first event</a></p>
+                </div>
+                {% endif %}
+            </div>
+
+            <!-- SPECIAL REQUESTS PANEL -->
+            {% if bookings %}
+            <div class="admin-section">
+                <div class="admin-section-header">
+                    <h3>📝 Special Requests</h3>
+                </div>
+                <div style="padding:1rem;">
+                    {% set has_requests = false %}
+                    {% for b in bookings %}
+                        {% if b.special_requests %}
+                        {% set has_requests = true %}
+                        <div style="padding:1rem; border-bottom:1px solid var(--border); display:grid; grid-template-columns:150px 1fr; gap:1rem; align-items:start;">
+                            <div>
+                                <div style="font-weight:500; font-size:0.88rem;">{{ b.customer_name }}</div>
+                                <div style="font-size:0.75rem; color:var(--gold);">#{{ b.id }} · {{ b.event_type }}</div>
+                            </div>
+                            <div style="font-size:0.88rem; color:var(--text-muted);">{{ b.special_requests }}</div>
+                        </div>
+                        {% endif %}
+                    {% endfor %}
+                    {% if not has_requests %}
+                    <div style="padding:2rem; text-align:center; color:var(--text-muted);">No special requests recorded.</div>
+                    {% endif %}
+                </div>
+            </div>
+            {% endif %}
+
+            <!-- CONTACT MESSAGES -->
+            <div class="admin-section">
+                <div class="admin-section-header">
+                    <h3>✉ Contact Messages</h3>
+                    <span style="font-size:0.78rem; color:var(--text-muted);">{{ contacts|length }} messages</span>
+                </div>
+                {% if contacts %}
+                <table class="admin-table">
+                    <thead>
+                        <tr>
+                            <th>#</th>
+                            <th>Name</th>
+                            <th>Email</th>
+                            <th>Phone</th>
+                            <th>Message</th>
+                            <th>Received</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        {% for c in contacts %}
+                        <tr>
+                            <td style="color:var(--gold);">{{ c.id }}</td>
+                            <td style="font-weight:500;">{{ c.name }}</td>
+                            <td>{{ c.email }}</td>
+                            <td>{{ c.phone or '—' }}</td>
+                            <td style="max-width:300px; color:var(--text-muted); font-size:0.83rem;">{{ c.message[:120] }}{% if c.message|length > 120 %}...{% endif %}</td>
+                            <td style="font-size:0.78rem; color:var(--text-muted);">{{ c.created_at[:10] if c.created_at else 'N/A' }}</td>
+                        </tr>
+                        {% endfor %}
+                    </tbody>
+                </table>
+                {% else %}
+                <div style="padding:3rem; text-align:center; color:var(--text-muted);">
+                    <div style="font-size:2.5rem; margin-bottom:1rem;">📭</div>
+                    <p>No contact messages yet.</p>
+                </div>
+                {% endif %}
+            </div>
+        </div>
+    </div>
+
+    <script src="{{ url_for('static', filename='js/main.js') }}"></script>
+</body>
+</html>

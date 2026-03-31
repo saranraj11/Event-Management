@@ -1,0 +1,256 @@
+{% extends "base.html" %}
+{% block title %}JKR Events — Premium Event Management Chennai{% endblock %}
+{% block content %}
+
+<!-- HERO -->
+<section class="hero">
+    <div class="hero-bg"></div>
+    <div class="hero-pattern"></div>
+    <div class="hero-grid"></div>
+    <div class="hero-content">
+        <div class="hero-text">
+            <div class="eyebrow">Chennai's Premier Event Company</div>
+            <h1>
+                <span>Crafting</span>
+                <em>Unforgettable</em>
+                <span>Moments</span>
+            </h1>
+            <p>From intimate birthdays to grand weddings — we orchestrate every detail of your perfect celebration with world-class catering, photography, and music.</p>
+            <div class="hero-btns">
+                <a href="{{ url_for('book') }}" class="btn btn-primary">Book Your Event ✦</a>
+                <a href="{{ url_for('services') }}" class="btn btn-outline">Explore Services</a>
+            </div>
+            <div class="hero-stats">
+                <div>
+                    <div class="stat-num" data-count="500" data-suffix="+">500+</div>
+                    <div class="stat-label">Events Done</div>
+                </div>
+                <div>
+                    <div class="stat-num" data-count="1200" data-suffix="+">1200+</div>
+                    <div class="stat-label">Happy Clients</div>
+                </div>
+                <div>
+                    <div class="stat-num" data-count="8">8</div>
+                    <div class="stat-label">Years Experience</div>
+                </div>
+            </div>
+        </div>
+        <div class="hero-visual">
+            <div class="hero-card">
+                <div class="hero-card-img">
+                    <img src="https://images.unsplash.com/photo-1519225421980-715cb0215aed?w=800&q=80" alt="Grand Wedding Event" style="position:absolute;inset:0;width:100%;height:100%;object-fit:cover;">
+                </div>
+                <div class="hero-card-info">
+                    <h4>Royal Wedding Package</h4>
+                    <p>All-Inclusive</p>
+                </div>
+            </div>
+            <div class="hero-card">
+                <div class="hero-card-img">
+                    <img src="https://images.unsplash.com/photo-1567620905732-2d1ec7ab7445?w=600&q=80" alt="South Indian Catering" style="position:absolute;inset:0;width:100%;height:100%;object-fit:cover;">
+                </div>
+                <div class="hero-card-info"><h4>South Indian Feast</h4><p>Premium Catering</p></div>
+            </div>
+            <div class="hero-card">
+                <div class="hero-card-img">
+                    <img src="https://images.unsplash.com/photo-1470225620780-dba8ba36b745?w=600&q=80" alt="DJ & Music" style="position:absolute;inset:0;width:100%;height:100%;object-fit:cover;">
+                </div>
+                <div class="hero-card-info"><h4>Live DJ Setup</h4><p>Music & Entertainment</p></div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- SERVICES OVERVIEW -->
+<section class="section">
+    <div class="container">
+        <div class="section-header">
+            <span class="eyebrow">What We Offer</span>
+            <h2>Our <em>Core Services</em></h2>
+            <div class="divider"></div>
+            <p>Three pillars of extraordinary events — crafted to perfection for your most special moments.</p>
+        </div>
+        <div class="services-grid">
+            <div class="service-card">
+                <div class="service-card-img-banner" style="background-image:url('https://images.unsplash.com/photo-1555244162-803834f70033?w=700&q=80');"></div>
+                <div class="service-card-header">
+                    <div class="service-icon">🍽️</div>
+                    <h3>Catering Services</h3>
+                    <div class="category-badge">Food & Beverages</div>
+                </div>
+                <div class="service-card-body">
+                    <p>Authentic South Indian cuisine with extensive veg and non-veg menus, crafted by experienced chefs for every occasion and guest count.</p>
+                    <div class="price-range">₹450 <small>per plate onwards</small></div>
+                </div>
+                <div class="service-card-footer">
+                    <span class="service-tag">Weddings</span>
+                    <span class="service-tag">Birthdays</span>
+                    <span class="service-tag">Corporate</span>
+                    <a href="{{ url_for('services') }}" class="btn btn-outline" style="margin-top:1rem;width:100%;justify-content:center;">View Details</a>
+                </div>
+            </div>
+            <div class="service-card">
+                <div class="service-card-img-banner" style="background-image:url('https://images.unsplash.com/photo-1537633552985-df8429e8048b?w=700&q=80');"></div>
+                <div class="service-card-header">
+                    <div class="service-icon">📸</div>
+                    <h3>Photography</h3>
+                    <div class="category-badge">Memories & Media</div>
+                </div>
+                <div class="service-card-body">
+                    <p>Professional photographers and videographers capturing every precious moment with cinematic quality and artistic vision.</p>
+                    <div class="price-range">₹15,000 <small>per event onwards</small></div>
+                </div>
+                <div class="service-card-footer">
+                    <span class="service-tag">Wedding Shoots</span>
+                    <span class="service-tag">Pre-Wedding</span>
+                    <span class="service-tag">Videography</span>
+                    <a href="{{ url_for('services') }}" class="btn btn-outline" style="margin-top:1rem;width:100%;justify-content:center;">View Details</a>
+                </div>
+            </div>
+            <div class="service-card">
+                <div class="service-card-img-banner" style="background-image:url('https://images.unsplash.com/photo-1470225620780-dba8ba36b745?w=700&q=80');"></div>
+                <div class="service-card-header">
+                    <div class="service-icon">🎵</div>
+                    <h3>DJ & Music</h3>
+                    <div class="category-badge">Entertainment</div>
+                </div>
+                <div class="service-card-body">
+                    <p>Electrifying DJ performances with state-of-the-art sound systems and lighting rigs. From soft melodies to thumping dance floors.</p>
+                    <div class="price-range">₹12,000 <small>per event onwards</small></div>
+                </div>
+                <div class="service-card-footer">
+                    <span class="service-tag">Weddings</span>
+                    <span class="service-tag">Birthdays</span>
+                    <span class="service-tag">Live Music</span>
+                    <a href="{{ url_for('services') }}" class="btn btn-outline" style="margin-top:1rem;width:100%;justify-content:center;">View Details</a>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- WHY CHOOSE US -->
+<section class="section section-alt">
+    <div class="container">
+        <div class="section-header">
+            <span class="eyebrow">Why JKR Events</span>
+            <h2>The <em>JKR</em> Difference</h2>
+            <div class="divider"></div>
+        </div>
+        <div class="values-grid">
+            <div class="value-card">
+                <div class="v-icon">⭐</div>
+                <h4>30+ Years of Excellence</h4>
+                <p>A decade of crafting flawless events across Chennai and beyond, with an impeccable track record.</p>
+            </div>
+            <div class="value-card">
+                <div class="v-icon">👨‍🍳</div>
+                <h4>Expert Team</h4>
+                <p>Experienced chefs, professional photographers, and talented DJs all under one roof.</p>
+            </div>
+            <div class="value-card">
+                <div class="v-icon">🌿</div>
+                <h4>Fresh Ingredients</h4>
+                <p>We source only the freshest local produce and authentic spices for our South Indian menus.</p>
+            </div>
+            <div class="value-card">
+                <div class="v-icon">📋</div>
+                <h4>End-to-End Planning</h4>
+                <p>From venue setup to final clean-up, we handle every detail so you can enjoy the moment.</p>
+            </div>
+            <div class="value-card">
+                <div class="v-icon">💰</div>
+                <h4>Transparent Pricing</h4>
+                <p>No hidden costs. Clear packages and customizable options to fit every budget.</p>
+            </div>
+            <div class="value-card">
+                <div class="v-icon">🤝</div>
+                <h4>Dedicated Support</h4>
+                <p>A personal event manager assigned to you from booking through the big day.</p>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- TESTIMONIALS -->
+<section class="section">
+    <div class="container">
+        <div class="section-header">
+            <span class="eyebrow">Client Stories</span>
+            <h2>What Our <em>Clients Say</em></h2>
+            <div class="divider"></div>
+        </div>
+        <div class="testimonials-grid">
+            <div class="testimonial-card">
+                <div class="stars">★★★★★</div>
+                <p class="testimonial-text">JKR Events made our wedding absolutely perfect. The food was divine — every guest complimented the South Indian spread. The photographer captured every precious moment beautifully.</p>
+                <div class="testimonial-author">
+                    <div class="author-avatar">👰</div>
+                    <div>
+                        <div class="author-name">Priya & Karthik</div>
+                        <div class="author-event">Wedding — March 2025</div>
+                    </div>
+                </div>
+            </div>
+            <div class="testimonial-card">
+                <div class="stars">★★★★★</div>
+                <p class="testimonial-text">We booked catering and DJ for our company's annual day. The team was professional, punctual, and the music kept everyone dancing till midnight. Highly recommend!</p>
+                <div class="testimonial-author">
+                    <div class="author-avatar">👔</div>
+                    <div>
+                        <div class="author-name">Jabaraj </div>
+                        <div class="author-event">Corporate Event — Jan 2025</div>
+                    </div>
+                </div>
+            </div>
+            <div class="testimonial-card">
+                <div class="stars">★★★★★</div>
+                <p class="testimonial-text">My daughter's birthday was a dream come true. The outdoor setup, the non-veg catering, and the DJ setup were all top class. Thank you Majestic Events!</p>
+                <div class="testimonial-author">
+                    <div class="author-avatar">🎂</div>
+                    <div>
+                        <div class="author-name">Meena Sundaram</div>
+                        <div class="author-event">Birthday Party — Feb 2025</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- GALLERY STRIP -->
+<section class="section" style="padding-bottom:0;">
+    <div class="container">
+        <div class="section-header">
+            <span class="eyebrow">Our Work</span>
+            <h2>Events We've <em>Crafted</em></h2>
+            <div class="divider"></div>
+        </div>
+    </div>
+    <div class="gallery-strip">
+        <div class="gallery-strip-inner">
+            <div class="gs-item"><img src="https://images.unsplash.com/photo-1519225421980-715cb0215aed?w=600&q=80" alt="Wedding Hall"></div>
+            <div class="gs-item"><img src="https://images.unsplash.com/photo-1555244162-803834f70033?w=600&q=80" alt="Catering Spread"></div>
+            <div class="gs-item"><img src="https://images.unsplash.com/photo-1470225620780-dba8ba36b745?w=600&q=80" alt="DJ Night"></div>
+            <div class="gs-item"><img src="https://images.unsplash.com/photo-1537633552985-df8429e8048b?w=600&q=80" alt="Couple Photography"></div>
+            <div class="gs-item"><img src="https://images.unsplash.com/photo-1533174072545-7a4b6ad7a6c3?w=600&q=80" alt="Birthday Party"></div>
+            <div class="gs-item"><img src="https://images.unsplash.com/photo-1414235077428-338989a2e8c0?w=600&q=80" alt="Fine Dining"></div>
+        </div>
+    </div>
+</section>
+
+<!-- CTA -->
+<section class="section section-alt">
+    <div class="container" style="text-align:center; max-width:680px">
+        <span class="eyebrow" style="display:block; font-size:0.75rem; letter-spacing:0.2em; text-transform:uppercase; color:var(--gold); margin-bottom:0.8rem;">Ready to Celebrate?</span>
+        <h2>Let's Create Your <em>Perfect Event</em></h2>
+        <div class="divider"></div>
+        <p style="color:var(--text-muted); margin-bottom:2rem;">Tell us about your dream event and we'll make it a reality. Bookings available 7 days a week.</p>
+        <div style="display:flex; gap:1rem; justify-content:center; flex-wrap:wrap;">
+            <a href="{{ url_for('book') }}" class="btn btn-primary">Book Now ✦</a>
+            <a href="{{ url_for('contact') }}" class="btn btn-outline">Get in Touch</a>
+        </div>
+    </div>
+</section>
+
+{% endblock %}

@@ -1,0 +1,187 @@
+{% extends "base.html" %}
+{% block title %}Book an Event — JKR Events{% endblock %}
+{% block content %}
+
+<div class="page-hero book-hero">
+    <span class="eyebrow">Reservations</span>
+    <h1>Book Your <em>Event</em></h1>
+    <p>Fill in the details below and our team will contact you within 24 hours to confirm your booking.</p>
+</div>
+
+<section class="section">
+    <div class="container">
+        <div class="book-layout">
+            <!-- FORM -->
+            <div>
+                <form class="booking-form" method="POST" action="{{ url_for('book') }}">
+                    <h3 style="margin-bottom:1.5rem; padding-bottom:1rem; border-bottom:1px solid var(--border);">Personal Details</h3>
+                    
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label for="customer_name">Full Name *</label>
+                            <input type="text" id="customer_name" name="customer_name" placeholder="Your full name" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="phone">Phone Number *</label>
+                            <input type="tel" id="phone" name="phone" placeholder="+91 98765 43210" required>
+                        </div>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="email">Email Address *</label>
+                        <input type="email" id="email" name="email" placeholder="your@email.com" required>
+                    </div>
+
+                    <h3 style="margin:2rem 0 1.5rem; padding-bottom:1rem; border-bottom:1px solid var(--border);">Event Details</h3>
+
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label for="event_type">Event Type *</label>
+                            <select id="event_type" name="event_type" required>
+                                <option value="" disabled selected>Select event type</option>
+                                <option value="Wedding">💍 Wedding</option>
+                                <option value="Wedding Anniversary">💝 Wedding Anniversary</option>
+                                <option value="Birthday Party">🎂 Birthday Party</option>
+                                <option value="Corporate Event">🏢 Corporate Event</option>
+                                <option value="Outdoor Event">🌿 Outdoor Event</option>
+                                <option value="Engagement">💍 Engagement</option>
+                                <option value="Other">✦ Other</option>
+                            </select>
+                        </div>
+                        <div class="form-group">
+                            <label for="event_date">Event Date *</label>
+                            <input type="date" id="event_date" name="event_date" required>
+                        </div>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="guests_count">Number of Guests *</label>
+                        <input type="number" id="guests_count" name="guests_count" placeholder="e.g. 200" min="10" max="5000" required>
+                    </div>
+
+                    <h3 style="margin:2rem 0 1.5rem; padding-bottom:1rem; border-bottom:1px solid var(--border);">Select Services</h3>
+
+                    <div class="form-group">
+                        <label>Services Required</label>
+                        <div class="service-checks">
+                            <label class="check-card">
+                                <input type="checkbox" name="catering" value="1">
+                                <div class="check-icon">🍽️</div>
+                                <span class="check-label">Catering</span>
+                                <span class="check-sub">Food & Beverages</span>
+                            </label>
+                            <label class="check-card">
+                                <input type="checkbox" name="photography" value="1">
+                                <div class="check-icon">📸</div>
+                                <span class="check-label">Photography</span>
+                                <span class="check-sub">Photos & Video</span>
+                            </label>
+                            <label class="check-card">
+                                <input type="checkbox" name="dj_music" value="1">
+                                <div class="check-icon">🎵</div>
+                                <span class="check-label">DJ & Music</span>
+                                <span class="check-sub">Entertainment</span>
+                            </label>
+                        </div>
+                    </div>
+
+                    <div class="form-group">
+                        <label>Catering Preference</label>
+                        <div class="catering-type-group">
+                            <label class="radio-card">
+                                <input type="radio" name="catering_type" value="Veg">
+                                <div style="font-size:1.5rem; margin-bottom:0.3rem;">🌿</div>
+                                <span class="radio-label">Veg Catering</span>
+                            </label>
+                            <label class="radio-card">
+                                <input type="radio" name="catering_type" value="Non-Veg">
+                                <div style="font-size:1.5rem; margin-bottom:0.3rem;">🍗</div>
+                                <span class="radio-label">Non-Veg Catering</span>
+                            </label>
+                        </div>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="special_requests">Special Requests</label>
+                        <textarea id="special_requests" name="special_requests" placeholder="Any special requirements, dietary needs, theme preferences, or other requests..."></textarea>
+                    </div>
+
+                    <button type="submit" class="btn btn-primary" style="width:100%; justify-content:center; font-size:1rem; padding:1.1rem;">
+                        ✦ Confirm Booking
+                    </button>
+                    <p style="text-align:center; font-size:0.8rem; color:var(--text-muted); margin-top:1rem;">Our team will contact you within 24 hours to confirm your booking and discuss pricing.</p>
+                </form>
+            </div>
+
+            <!-- SIDEBAR -->
+            <div class="booking-sidebar">
+                <div class="book-feature-img">
+                    <img src="https://images.unsplash.com/photo-1519225421980-715cb0215aed?w=800&q=80" alt="Grand event setup">
+                </div>
+                <div class="sidebar-card">
+                    <h3>Why Book With Us</h3>
+                    <div class="info-item">
+                        <div class="icon">✦</div>
+                        <div>
+                            <h4>Free Consultation</h4>
+                            <p>Personal event manager assigned to guide you through the process.</p>
+                        </div>
+                    </div>
+                    <div class="info-item">
+                        <div class="icon">💰</div>
+                        <div>
+                            <h4>Combo Discounts</h4>
+                            <p>Book 2+ services and receive up to 15% off your total package.</p>
+                        </div>
+                    </div>
+                    <div class="info-item">
+                        <div class="icon">📋</div>
+                        <div>
+                            <h4>Custom Packages</h4>
+                            <p>All menus and service packages are fully customisable to your needs.</p>
+                        </div>
+                    </div>
+                    <div class="info-item">
+                        <div class="icon">🛡️</div>
+                        <div>
+                            <h4>Secure Booking</h4>
+                            <p>Transparent contracts with no hidden fees. Your peace of mind guaranteed.</p>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="sidebar-card">
+                    <h3>Contact Us Directly</h3>
+                    <div class="info-item">
+                        <div class="icon">📞</div>
+                        <div>
+                            <h4>Phone / WhatsApp</h4>
+                            <p>+91 91505 34022</p>
+                        </div>
+                    </div>
+                    <div class="info-item">
+                        <div class="icon">✉</div>
+                        <div>
+                            <h4>Email</h4>
+                            <p>jkrevent2026@gmail.com</p>
+                        </div>
+                    </div>
+                    <div class="info-item">
+                        <div class="icon">🕐</div>
+                        <div>
+                            <h4>Hours</h4>
+                            <p>Mon–Sunday: 9AM – 8PM</p>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="sidebar-card" style="background: linear-gradient(135deg, rgba(201,168,76,0.1), rgba(201,168,76,0.05)); border-color: rgba(201,168,76,0.3);">
+                    <h3>Our Promise</h3>
+                    <p style="font-size:0.88rem; color:var(--text-muted); line-height:1.8;">Every booking is backed by our <strong style="color:var(--gold)">100% Satisfaction Guarantee</strong>. If you're not completely happy, we'll make it right.</p>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+{% endblock %}

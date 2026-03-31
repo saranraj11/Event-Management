@@ -1,0 +1,288 @@
+{% extends "base.html" %}
+{% block title %}Catering Menu — JKR Events{% endblock %}
+{% block content %}
+
+<div class="page-hero menu-hero">
+    <span class="eyebrow">Catering Menu</span>
+    <h1>South Indian <em>Feast Menu</em></h1>
+    <p>Authentic flavours crafted by expert chefs using fresh, locally sourced ingredients.</p>
+</div>
+
+<!-- FOOD VISUAL STRIP -->
+<div class="menu-img-strip">
+    <div class="menu-img-strip-item">
+        <img src="https://images.unsplash.com/photo-1589302168068-964664d93dc0?w=500&q=80" alt="South Indian spread">
+        <span>South Indian Spread</span>
+    </div>
+    <div class="menu-img-strip-item">
+        <img src="https://images.unsplash.com/photo-1567337710282-00832b415979?w=500&q=80" alt="Biryani">
+        <span>Fragrant Biryani</span>
+    </div>
+    <div class="menu-img-strip-item">
+        <img src="https://images.unsplash.com/photo-1601050690597-df0568f70950?w=500&q=80" alt="Sweets & Desserts">
+        <span>Sweets & Desserts</span>
+    </div>
+    <div class="menu-img-strip-item">
+        <img src="https://images.unsplash.com/photo-1414235077428-338989a2e8c0?w=500&q=80" alt="Fine Dining Setup">
+        <span>Fine Dining Setup</span>
+    </div>
+    <div class="menu-img-strip-item">
+        <img src="https://images.unsplash.com/photo-1504674900247-0877df9cc836?w=500&q=80" alt="Live Counter">
+        <span>Live Counters</span>
+    </div>
+</div>
+
+<section class="section">
+    <div class="container">
+        <div class="menu-tabs">
+            <button class="menu-tab active" data-target="veg-menu">🌿 Veg Menu</button>
+            <button class="menu-tab" data-target="nonveg-menu">🍗 Non-Veg Menu</button>
+        </div>
+
+        <!-- VEG MENU -->
+        <div class="menu-panel active" id="veg-menu">
+            
+            <div class="menu-category">
+                <div class="menu-category-header">
+                    <span class="category-icon">🌅</span>
+                    <h3>Breakfast</h3>
+                </div>
+                <div class="menu-items-grid">
+                    {% set veg_breakfast = [
+                        ('🫓', 'Idli', 'Steamed soft rice cakes served with fresh coconut chutney and sambar'),
+                        ('🥞', 'Dosa', 'Crispy golden crepes made from fermented rice and lentil batter'),
+                        ('🍚', 'Pongal', 'Slow-cooked rice and lentil porridge with ghee, pepper, and cashews'),
+                        ('🍩', 'Medu Vada', 'Crispy lentil doughnuts, golden outside, soft inside — served with chutney'),
+                        ('🫕', 'Upma', 'Savoury semolina porridge tempered with mustard, curry leaves, and vegetables'),
+                        ('🥥', 'Coconut Chutney', 'Fresh grated coconut ground with green chillies, ginger, and tempered spices'),
+                        ('🍲', 'Sambar', 'Aromatic lentil and vegetable stew with tamarind and homemade sambar powder'),
+                        ('☕', 'Filter Coffee', 'Traditional South Indian decoction coffee with frothy hot milk')
+                    ] %}
+                    {% for icon, name, desc in veg_breakfast %}
+                    <div class="menu-item">
+                        <div class="menu-item-icon">{{ icon }}</div>
+                        <div class="menu-item-info">
+                            <h4>{{ name }} <span class="veg-badge"></span></h4>
+                            <p>{{ desc }}</p>
+                        </div>
+                    </div>
+                    {% endfor %}
+                </div>
+            </div>
+
+            <div class="menu-category">
+                <div class="menu-category-header">
+                    <span class="category-icon">☀️</span>
+                    <h3>Lunch</h3>
+                </div>
+                <div class="menu-items-grid">
+                    {% set veg_lunch = [
+                        ('🍚', 'Steamed Rice', 'Freshly cooked fragrant white rice, the heart of a South Indian meal'),
+                        ('🍲', 'Sambar', 'Classic tamarind-lentil stew with mixed vegetables and aromatic spices'),
+                        ('🥣', 'Rasam', 'Light, peppery tamarind broth — a digestive and immunity booster'),
+                        ('🍶', 'Curd Rice', 'Cooling yoghurt rice tempered with mustard, curry leaves, and pomegranate'),
+                        ('🥦', 'Vegetable Poriyal', 'Stir-fried seasonal vegetables with grated coconut and cumin'),
+                        ('🥘', 'Avial', 'Kerala-style mixed vegetable curry in coconut and yoghurt sauce'),
+                        ('🫕', 'Kootu', 'Thick lentil and vegetable gravy with coconut and cumin paste'),
+                        ('🥨', 'Appalam (Papad)', 'Crispy sun-dried lentil wafers, deep-fried to golden perfection'),
+                        ('🥒', 'Pickle', 'Traditional South Indian pickle — mango, lime, or mixed vegetable'),
+                        ('🥛', 'Curd', 'Fresh homestyle yoghurt — the perfect way to end a South Indian meal')
+                    ] %}
+                    {% for icon, name, desc in veg_lunch %}
+                    <div class="menu-item">
+                        <div class="menu-item-icon">{{ icon }}</div>
+                        <div class="menu-item-info">
+                            <h4>{{ name }} <span class="veg-badge"></span></h4>
+                            <p>{{ desc }}</p>
+                        </div>
+                    </div>
+                    {% endfor %}
+                </div>
+            </div>
+
+            <div class="menu-category">
+                <div class="menu-category-header">
+                    <span class="category-icon">✨</span>
+                    <h3>Special Items</h3>
+                </div>
+                <div class="menu-items-grid">
+                    {% set veg_special = [
+                        ('🍛', 'Ghee Rice', 'Fragrant basmati rice cooked with whole spices, fried onions, and clarified butter'),
+                        ('🌾', 'Vegetable Biryani', 'Aromatic layered biryani with seasonal vegetables, saffron, and caramelised onions'),
+                        ('🧀', 'Paneer Butter Masala', 'Creamy, rich tomato-based curry with soft cottage cheese cubes'),
+                        ('🍄', 'Mushroom Fry', 'Spicy sautéed mushrooms with South Indian masala and curry leaves'),
+                        ('🫓', 'Chappathi / Parotta', 'Soft wheat flatbread or flaky layered parotta — served with vegetable gravy')
+                    ] %}
+                    {% for icon, name, desc in veg_special %}
+                    <div class="menu-item">
+                        <div class="menu-item-icon">{{ icon }}</div>
+                        <div class="menu-item-info">
+                            <h4>{{ name }} <span class="veg-badge"></span></h4>
+                            <p>{{ desc }}</p>
+                        </div>
+                    </div>
+                    {% endfor %}
+                </div>
+            </div>
+
+            <div class="menu-category">
+                <div class="menu-category-header">
+                    <span class="category-icon">🍮</span>
+                    <h3>Sweets & Desserts</h3>
+                </div>
+                <div class="menu-items-grid">
+                    {% set veg_sweets = [
+                        ('🥛', 'Payasam', 'Creamy vermicelli or rice pudding with cardamom, saffron, and cashews'),
+                        ('🍯', 'Kesari', 'Semolina pudding with saffron, ghee, and raisins — a Tamil classic'),
+                        ('🟡', 'Laddu', 'Sweet round balls made from chickpea flour, ghee, and sugar with cashews'),
+                        ('🍮', 'Gulab Jamun', 'Soft milk-solid dumplings soaked in fragrant rose-cardamom syrup'),
+                        ('🍦', 'Ice Cream', 'Premium scoops in classic Indian flavours — mango, rose, and kesar pista')
+                    ] %}
+                    {% for icon, name, desc in veg_sweets %}
+                    <div class="menu-item">
+                        <div class="menu-item-icon">{{ icon }}</div>
+                        <div class="menu-item-info">
+                            <h4>{{ name }} <span class="veg-badge"></span></h4>
+                            <p>{{ desc }}</p>
+                        </div>
+                    </div>
+                    {% endfor %}
+                </div>
+            </div>
+        </div>
+
+        <!-- NON-VEG MENU -->
+        <div class="menu-panel" id="nonveg-menu">
+
+            <div class="menu-category">
+                <div class="menu-category-header">
+                    <span class="category-icon">🔥</span>
+                    <h3>Starters</h3>
+                </div>
+                <div class="menu-items-grid">
+                    {% set nv_starters = [
+                        ('🍗', 'Chicken 65', 'Crispy deep-fried chicken marinated in red chillies, ginger, and yoghurt — a Tamil Nadu classic'),
+                        ('🍖', 'Chicken Lollipop', 'Tender chicken drumettes marinated in spicy Indo-Chinese sauce, deep fried until golden'),
+                        ('🐑', 'Mutton Sukka', 'Dry-roasted mutton with freshly ground spices, coconut, and curry leaves'),
+                        ('🐟', 'Fish Fry', 'Fresh coastal fish coated in red chilli and turmeric paste, fried to crispy perfection'),
+                        ('🦐', 'Prawn Fry', 'Juicy prawns in a fiery masala crust, pan-fried with garlic and curry leaves')
+                    ] %}
+                    {% for icon, name, desc in nv_starters %}
+                    <div class="menu-item">
+                        <div class="menu-item-icon">{{ icon }}</div>
+                        <div class="menu-item-info">
+                            <h4>{{ name }} <span class="non-veg-badge"></span></h4>
+                            <p>{{ desc }}</p>
+                        </div>
+                    </div>
+                    {% endfor %}
+                </div>
+            </div>
+
+            <div class="menu-category">
+                <div class="menu-category-header">
+                    <span class="category-icon">🍛</span>
+                    <h3>Main Course</h3>
+                </div>
+                <div class="menu-items-grid">
+                    {% set nv_main = [
+                        ('🍗', 'Chicken Biryani', 'Aromatic basmati rice layered with tender chicken, caramelised onions, and whole spices'),
+                        ('🐑', 'Mutton Biryani', 'Slow-cooked mutton dum biryani with saffron, rose water, and slow-simmered masala'),
+                        ('🥚', 'Egg Biryani', 'Fluffy basmati layered with boiled eggs in a spiced masala — a beloved everyday biryani'),
+                        ('🍗', 'Chicken Gravy', 'Thick, fiery South Indian chicken curry simmered with tomatoes, coconut milk, and spices'),
+                        ('🐑', 'Mutton Curry', 'Bone-in mutton slow-cooked with freshly ground Chettinad masala'),
+                        ('🐟', 'Fish Curry', 'Tangy tamarind and coconut milk-based fish curry — true coastal Tamil flavour'),
+                        ('🥚', 'Egg Masala', 'Soft boiled eggs in a spiced onion-tomato gravy with curry leaves and mustard')
+                    ] %}
+                    {% for icon, name, desc in nv_main %}
+                    <div class="menu-item">
+                        <div class="menu-item-icon">{{ icon }}</div>
+                        <div class="menu-item-info">
+                            <h4>{{ name }} <span class="non-veg-badge"></span></h4>
+                            <p>{{ desc }}</p>
+                        </div>
+                    </div>
+                    {% endfor %}
+                </div>
+            </div>
+
+            <div class="menu-category">
+                <div class="menu-category-header">
+                    <span class="category-icon">🌾</span>
+                    <h3>Rice & Bread</h3>
+                </div>
+                <div class="menu-items-grid">
+                    {% set nv_rice = [
+                        ('🍚', 'Steamed Rice', 'Freshly cooked fragrant white rice, perfect with all curries and gravies'),
+                        ('🍛', 'Ghee Rice', 'Fragrant basmati rice cooked with clarified butter, onions, and whole spices'),
+                        ('🫓', 'Parotta', 'Flaky layered flatbread made from maida — best paired with chicken or mutton gravy'),
+                        ('🫓', 'Naan / Chapati', 'Soft tandoor-baked naan or whole wheat chapati served with curry')
+                    ] %}
+                    {% for icon, name, desc in nv_rice %}
+                    <div class="menu-item">
+                        <div class="menu-item-icon">{{ icon }}</div>
+                        <div class="menu-item-info">
+                            <h4>{{ name }}</h4>
+                            <p>{{ desc }}</p>
+                        </div>
+                    </div>
+                    {% endfor %}
+                </div>
+            </div>
+
+            <div class="menu-category">
+                <div class="menu-category-header">
+                    <span class="category-icon">🥗</span>
+                    <h3>Side Dishes</h3>
+                </div>
+                <div class="menu-items-grid">
+                    {% set nv_sides = [
+                        ('🧅', 'Onion Raita', 'Chilled yoghurt mixed with sliced onions, green chillies, and coriander'),
+                        ('🥚', 'Boiled Egg', 'Simple hard-boiled egg with a dash of rock salt and chilli powder'),
+                        ('🍆', 'Brinjal Curry', 'Biryani-style kathirikai (brinjal) curry sautéed in masala — the classic biryani partner'),
+                        ('🥒', 'Pickle', 'Tangy traditional pickle — mango, lime, or chicken achaar')
+                    ] %}
+                    {% for icon, name, desc in nv_sides %}
+                    <div class="menu-item">
+                        <div class="menu-item-icon">{{ icon }}</div>
+                        <div class="menu-item-info">
+                            <h4>{{ name }}</h4>
+                            <p>{{ desc }}</p>
+                        </div>
+                    </div>
+                    {% endfor %}
+                </div>
+            </div>
+
+            <div class="menu-category">
+                <div class="menu-category-header">
+                    <span class="category-icon">🍮</span>
+                    <h3>Dessert</h3>
+                </div>
+                <div class="menu-items-grid">
+                    {% set nv_dessert = [
+                        ('🥛', 'Payasam', 'Creamy rice or vermicelli kheer with cardamom, saffron, cashews, and raisins'),
+                        ('🍮', 'Gulab Jamun', 'Soft milk-solid dumplings soaked in rose and cardamom syrup'),
+                        ('🍦', 'Ice Cream', 'Premium scoops — mango, vanilla, and kesar pista flavours')
+                    ] %}
+                    {% for icon, name, desc in nv_dessert %}
+                    <div class="menu-item">
+                        <div class="menu-item-icon">{{ icon }}</div>
+                        <div class="menu-item-info">
+                            <h4>{{ name }}</h4>
+                            <p>{{ desc }}</p>
+                        </div>
+                    </div>
+                    {% endfor %}
+                </div>
+            </div>
+        </div>
+
+        <div style="text-align:center; margin-top:3rem; padding:2rem; border-top:1px solid var(--border);">
+            <p style="color:var(--text-muted); margin-bottom:1.5rem;">Custom menus available based on event size and preferences. Contact us for dietary requirements.</p>
+            <a href="{{ url_for('book') }}" class="btn btn-primary">Book Catering Service ✦</a>
+        </div>
+    </div>
+</section>
+
+{% endblock %}

@@ -1,0 +1,111 @@
+{% extends "base.html" %}
+{% block title %}Contact Us — JKR Events{% endblock %}
+{% block content %}
+
+<div class="page-hero contact-hero">
+    <span class="eyebrow">Get In Touch</span>
+    <h1>Contact <em>Us</em></h1>
+    <p>We'd love to hear about your event. Reach out and our team will respond within 24 hours.</p>
+</div>
+
+<section class="section">
+    <div class="container">
+        <div class="contact-layout">
+            <!-- INFO -->
+            <div>
+                <h3 style="margin-bottom:1.5rem;">Our Contact Details</h3>
+                <div class="contact-info-item">
+                    <div class="contact-icon">📞</div>
+                    <div class="contact-detail">
+                        <h4>Phone / WhatsApp</h4>
+                        <p>+91 91505 34022</p>
+                        <p style="font-size:0.82rem; margin-top:0.2rem;">Mon–Sun, 9AM–8PM</p>
+                    </div>
+                </div>
+                <div class="contact-info-item">
+                    <div class="contact-icon">✉</div>
+                    <div class="contact-detail">
+                        <h4>Email</h4>
+                        <p>jkrevent2026@gmail.com</p>
+                        <p style="font-size:0.82rem; margin-top:0.2rem;">We respond within 24 hours</p>
+                    </div>
+                </div>
+                <div class="contact-info-item">
+                    <div class="contact-icon">📍</div>
+                    <div class="contact-detail">
+                        <h4>Business Location</h4>
+                        <p>No. 70 Bajanai kovil street, Thandurai, Pattabiram</p>
+                        <p>Chennai, Tamil Nadu — 600 072</p>
+                    </div>
+                </div>
+                <div class="contact-info-item">
+                    <div class="contact-icon">🕐</div>
+                    <div class="contact-detail">
+                        <h4>Business Hours</h4>
+                        <p>Monday – Sunday: 9:00 AM – 8:00 PM</p>
+                        <p style="font-size:0.82rem; margin-top:0.2rem;">Available on public holidays for urgent queries</p>
+                    </div>
+                </div>
+                <div class="contact-info-item">
+                    <div class="contact-icon">📱</div>
+                    <div class="contact-detail">
+                        <h4>Social Media</h4>
+                        <p>@JKRevents_chennai</p>
+                        <p style="font-size:0.82rem; margin-top:0.2rem;">Instagram · Facebook · YouTube</p>
+                    </div>
+                </div>
+
+                <div style="padding:2rem; background:var(--surface2); border:1px solid var(--border); border-radius:var(--radius); margin-top:1.5rem; background: linear-gradient(135deg, rgba(201,168,76,0.08), transparent);">
+                    <h4 style="font-family:var(--font-body); font-size:0.88rem; text-transform:uppercase; letter-spacing:0.12em; color:var(--gold); margin-bottom:0.8rem;">Emergency Line</h4>
+                    <p style="font-size:2rem; font-family:var(--font-display); color:var(--text);">+91 91505 34022</p>
+                    <p style="font-size:0.82rem; color:var(--text-muted); margin-top:0.3rem;">For day-of event support and last-minute requests</p>
+                </div>
+                <div class="contact-map-img">
+                    <img src="https://images.unsplash.com/photo-1511795409834-ef04bbd61622?w=800&q=80" alt="JKR Events Chennai venue">
+                </div>
+            </div>
+
+            <!-- FORM -->
+            <div class="contact-form-wrapper">
+                <h3 style="margin-bottom:1.5rem; padding-bottom:1rem; border-bottom:1px solid var(--border);">Send Us a Message</h3>
+                <form method="POST" action="{{ url_for('contact') }}">
+                    <div class="form-group">
+                        <label for="name">Your Name *</label>
+                        <input type="text" id="name" name="name" placeholder="Your full name" required>
+                    </div>
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label for="email">Email *</label>
+                            <input type="email" id="email" name="email" placeholder="your@email.com" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="phone">Phone</label>
+                            <input type="tel" id="phone" name="phone" placeholder="+91 98765 43210">
+                        </div>
+                    </div>
+                    <div class="form-group">
+                        <label for="message">Message *</label>
+                        <textarea id="message" name="message" rows="6" placeholder="Tell us about your event, requirements, or any questions you have..." required></textarea>
+                    </div>
+                    <button type="submit" class="btn btn-primary" style="width:100%; justify-content:center;">
+                        Send Message ✦
+                    </button>
+                </form>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- MAP PLACEHOLDER -->
+<section class="section section-alt">
+    <div class="container">
+        <div style="background:var(--surface2); border:1px solid var(--border); border-radius:var(--radius); padding:4rem; text-align:center;">
+            <div style="font-size:3rem; margin-bottom:1rem;">📍</div>
+            <h3 style="margin-bottom:0.5rem;">Find Us in Chennai</h3>
+            <p style="color:var(--text-muted);">No. 70 Bajanai kovil street, Thandurai, Pattabiram, Chennai, Tamil Nadu — 600 072</p>
+            <p style="color:var(--text-muted); font-size:0.88rem; margin-top:0.5rem;">Landmark: Near Sp Mahal</p>
+        </div>
+    </div>
+</section>
+
+{% endblock %}S

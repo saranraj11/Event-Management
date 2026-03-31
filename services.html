@@ -1,0 +1,135 @@
+{% extends "base.html" %}
+{% block title %}Services — JKR Events{% endblock %}
+{% block content %}
+
+<div class="page-hero services-hero">
+    <span class="eyebrow">What We Offer</span>
+    <h1>Our <em>Services</em></h1>
+    <p>Premium event services crafted for every occasion — from intimate gatherings to grand celebrations.</p>
+</div>
+
+<!-- CATERING SERVICES -->
+<section class="section">
+    <div class="container">
+        <div class="service-section-banner" style="background-image:url('https://images.unsplash.com/photo-1555244162-803834f70033?w=1400&q=80');"></div>
+        <div class="section-header">
+            <span class="eyebrow">Food & Beverages</span>
+            <h2>🍽️ Catering <em>Services</em></h2>
+            <div class="divider"></div>
+            <p>Authentic South Indian cuisine with both veg and non-veg menus for every event type.</p>
+        </div>
+        <div class="services-grid">
+            {% set catering = [
+                ('💍', 'Wedding Anniversary', 'A lavish multi-course feast celebrating your love story. Includes premium veg & non-veg spread, live counters, and dessert stations for up to 500 guests.', '₹600–₹1,200', 'per plate', 'https://images.unsplash.com/photo-1519225421980-715cb0215aed?w=700&q=80'),
+                ('🎂', 'Birthday Party', 'Fun, delicious spreads tailored for birthday celebrations — from children\'s parties to milestone birthdays. Includes customised cake arrangements.', '₹450–₹900', 'per plate', 'https://images.unsplash.com/photo-1533174072545-7a4b6ad7a6c3?w=700&q=80'),
+                ('🏢', 'Corporate Event', 'Professional catering for conferences, product launches, and team dinners. Hygienic buffet service with veg and non-veg options for large groups.', '₹350–₹750', 'per plate', 'https://images.unsplash.com/photo-1414235077428-338989a2e8c0?w=700&q=80'),
+                ('🌿', 'Outdoor Event', 'Specially designed for outdoor gatherings with weather-proof setups, live BBQ counters, and mobile food stations. Ideal for garden parties and outings.', '₹500–₹1,000', 'per plate', 'https://images.unsplash.com/photo-1555244162-803834f70033?w=700&q=80')
+            ] %}
+            {% for icon, name, desc, price, unit, img in catering %}
+            <div class="service-card">
+                <div class="service-card-img-banner" style="background-image:url('{{ img }}');"></div>
+                <div class="service-card-header">
+                    <div class="service-icon">{{ icon }}</div>
+                    <h3>{{ name }}</h3>
+                    <div class="category-badge">Catering</div>
+                </div>
+                <div class="service-card-body">
+                    <p>{{ desc }}</p>
+                    <div class="price-range">{{ price }} <small>{{ unit }}</small></div>
+                </div>
+                <div class="service-card-footer">
+                    <a href="{{ url_for('book') }}" class="btn btn-primary" style="width:100%;justify-content:center;">Book This Service</a>
+                </div>
+            </div>
+            {% endfor %}
+        </div>
+    </div>
+</section>
+
+<!-- PHOTOGRAPHY SERVICES -->
+<section class="section section-alt">
+    <div class="container">
+        <div class="service-section-banner" style="background-image:url('https://images.unsplash.com/photo-1537633552985-df8429e8048b?w=1400&q=80');"></div>
+        <div class="section-header">
+            <span class="eyebrow">Memories & Media</span>
+            <h2>📸 Photography <em>Services</em></h2>
+            <div class="divider"></div>
+            <p>Cinematic photography and videography capturing every treasured moment.</p>
+        </div>
+        <div class="services-grid">
+            {% set photography = [
+                ('💒', 'Wedding Photography', 'Full-day coverage with 2 photographers, candid and portrait shoots, drone shots, and 500+ edited high-resolution photos delivered within 2 weeks.', '₹35,000–₹80,000', 'per event', 'https://images.unsplash.com/photo-1537633552985-df8429e8048b?w=700&q=80'),
+                ('🎈', 'Birthday Photography', 'Fun, vibrant photography capturing the joy of your celebration. Includes candid moments, cake cutting, and same-day preview edits.', '₹8,000–₹20,000', 'per event', 'https://images.unsplash.com/photo-1533174072545-7a4b6ad7a6c3?w=700&q=80'),
+                ('💑', 'Pre-Wedding Shoot', 'Romantic outdoor or studio pre-wedding sessions at scenic Chennai locations. Includes professional styling guidance and 100+ edited photos.', '₹15,000–₹40,000', 'per session', 'https://images.unsplash.com/photo-1519225421980-715cb0215aed?w=700&q=80'),
+                ('🎬', 'Event Videography', 'Cinematic video documentation with drone footage, highlight reels, and full ceremony recording. Edited and delivered as a feature film of your event.', '₹20,000–₹60,000', 'per event', 'https://images.unsplash.com/photo-1492691527719-9d1e07e534b4?w=700&q=80')
+            ] %}
+            {% for icon, name, desc, price, unit, img in photography %}
+            <div class="service-card">
+                <div class="service-card-img-banner" style="background-image:url('{{ img }}');"></div>
+                <div class="service-card-header">
+                    <div class="service-icon">{{ icon }}</div>
+                    <h3>{{ name }}</h3>
+                    <div class="category-badge">Photography</div>
+                </div>
+                <div class="service-card-body">
+                    <p>{{ desc }}</p>
+                    <div class="price-range">{{ price }} <small>{{ unit }}</small></div>
+                </div>
+                <div class="service-card-footer">
+                    <a href="{{ url_for('book') }}" class="btn btn-primary" style="width:100%;justify-content:center;">Book This Service</a>
+                </div>
+            </div>
+            {% endfor %}
+        </div>
+    </div>
+</section>
+
+<!-- DJ & MUSIC SERVICES -->
+<section class="section">
+    <div class="container">
+        <div class="service-section-banner" style="background-image:url('https://images.unsplash.com/photo-1470225620780-dba8ba36b745?w=1400&q=80');"></div>
+        <div class="section-header">
+            <span class="eyebrow">Entertainment</span>
+            <h2>🎵 DJ & Music <em>Services</em></h2>
+            <div class="divider"></div>
+            <p>Professional DJ setups and live music arrangements to keep your celebration alive.</p>
+        </div>
+        <div class="services-grid">
+            {% set dj = [
+                ('💍', 'DJ for Weddings', 'Complete DJ setup with LED lighting, fog machines, and curated playlists blending traditional and contemporary music. Includes a dedicated emcee.', '₹18,000–₹50,000', 'per event', 'https://images.unsplash.com/photo-1470225620780-dba8ba36b745?w=700&q=80'),
+                ('🎂', 'DJ for Birthday Parties', 'High-energy DJ performances for birthday bashes. Custom playlists, special birthday countdowns, and interactive crowd entertainment.', '₹12,000–₹30,000', 'per event', 'https://images.unsplash.com/photo-1533174072545-7a4b6ad7a6c3?w=700&q=80'),
+                ('🏢', 'Corporate Event DJ', 'Professional background music and curated playlist management for corporate events. Subtle, professional setups that enhance the ambiance.', '₹10,000–₹25,000', 'per event', 'https://images.unsplash.com/photo-1492684223066-81342ee5ff30?w=700&q=80'),
+                ('🎸', 'Live Music Setup', 'Acoustic or full-band live music arrangements. From solo performers to 6-piece bands playing everything from Tamil classics to Bollywood hits.', '₹20,000–₹80,000', 'per event', 'https://images.unsplash.com/photo-1501386761578-eaa54b1a1122?w=700&q=80')
+            ] %}
+            {% for icon, name, desc, price, unit, img in dj %}
+            <div class="service-card">
+                <div class="service-card-img-banner" style="background-image:url('{{ img }}');"></div>
+                <div class="service-card-header">
+                    <div class="service-icon">{{ icon }}</div>
+                    <h3>{{ name }}</h3>
+                    <div class="category-badge">DJ & Music</div>
+                </div>
+                <div class="service-card-body">
+                    <p>{{ desc }}</p>
+                    <div class="price-range">{{ price }} <small>{{ unit }}</small></div>
+                </div>
+                <div class="service-card-footer">
+                    <a href="{{ url_for('book') }}" class="btn btn-primary" style="width:100%;justify-content:center;">Book This Service</a>
+                </div>
+            </div>
+            {% endfor %}
+        </div>
+    </div>
+</section>
+
+<!-- CTA BANNER -->
+<section class="section section-alt">
+    <div class="container" style="text-align:center; max-width:680px">
+        <h2>Ready to Plan Your <em>Dream Event?</em></h2>
+        <div class="divider"></div>
+        <p style="color:var(--text-muted); margin-bottom:2rem;">Combine multiple services for exclusive combo discounts. Contact us to build your perfect event package.</p>
+        <a href="{{ url_for('book') }}" class="btn btn-primary">Book Multiple Services ✦</a>
+    </div>
+</section>
+
+{% endblock %}
